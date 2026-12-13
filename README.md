@@ -55,7 +55,6 @@ Automatic selection can recover when a server stops carrying traffic. If you hav
 
 - [Features](#features)
 - [Supported protocols](#supported-protocols)
-- [Protocol support matrix (Persian)](docs/protocol-support-fa.md)
 - [Download](#download)
 - [Installation](#installation)
 - [Verifying downloads](#verifying-downloads)
