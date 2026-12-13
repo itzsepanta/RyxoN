@@ -10,10 +10,12 @@
 
 <br />
 
-[![Version](https://img.shields.io/badge/version-1.2.2-7C3AED?style=for-the-badge&logo=semanticrelease&logoColor=white)](#download)
+[![Version](https://img.shields.io/badge/version-1.2.3-7C3AED?style=for-the-badge&logo=semanticrelease&logoColor=white)](#download)
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#download)
 [![Linux](https://img.shields.io/badge/Linux-AMD64%20%2F%20ARM64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#download)
 [![Telegram](https://img.shields.io/badge/Telegram-RyxoStudio-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/RyxoStudio)
+
+<br />
 
 </div>
 
@@ -44,7 +46,7 @@ Automatic selection can recover when a server stops carrying traffic. If you hav
 ## Screenshots
 
 <p align="center">
-  <img src="dashboard.png" alt="RyxoN dashboard with connection and exit details" width="960" />
+  <img src="dashboard.png" alt="RyxoN dashboard" width="960" />
 </p>
 
 ---
@@ -53,6 +55,7 @@ Automatic selection can recover when a server stops carrying traffic. If you hav
 
 - [Features](#features)
 - [Supported protocols](#supported-protocols)
+- [Protocol support matrix (Persian)](docs/protocol-support-fa.md)
 - [Download](#download)
 - [Installation](#installation)
 - [Verifying downloads](#verifying-downloads)
@@ -61,6 +64,7 @@ Automatic selection can recover when a server stops carrying traffic. If you hav
 - [How it works](#how-it-works)
 - [Privacy](#privacy)
 - [Troubleshooting](#troubleshooting)
+- [FAQ](#faq)
 
 ---
 
@@ -107,8 +111,8 @@ The table lists the protocols handled by RyxoN's profile and subscription paths.
 | Scheme or format | Protocol | Supported options and notes |
 |:--|:--|:--|
 | `vless://` | **VLESS** | TCP, WebSocket, gRPC, HTTP/2, HTTPUpgrade and XHTTP; TLS, Reality and ECH options where supported. |
-| `vmess://` | **VMess** | Encoded and URL-style links, with common TCP, WebSocket, gRPC, HTTP/2 and TLS settings. |
-| `trojan://` | **Trojan** | TLS, common transport options and ECH handling in the link parser. |
+| `vmess://` | **VMess** | Encoded and URL-style links, with TCP, WebSocket, gRPC, HTTP/2, KCP/Mekya and TLS settings where supported. |
+| `trojan://` | **Trojan** | TLS, WebSocket and gRPC; HTTP/2, XHTTP, KCP/Mekya and QUIC transport combinations are rejected. |
 | `ss://`, `shadowsocks://` | **Shadowsocks** | Cipher/password settings and supported SIP003 plugins. |
 | `ssr://` | **ShadowsocksR** | Subscription link parsing, including protocol and obfuscation parameters. |
 | `hysteria://` | **Hysteria v1** | Subscription parsing with v1 authentication, bandwidth and obfuscation options. See the manual-import note below. |
@@ -117,7 +121,7 @@ The table lists the protocols handled by RyxoN's profile and subscription paths.
 | `masque://` | **MASQUE** | HTTP/2 and HTTP/3 transport, local addresses and supported tunnel settings. |
 | `.conf`, `wireguard://`, `wg://` | **WireGuard** | Keys, interface addresses, endpoint and supported peer settings. |
 | `.conf`, `amneziawg://`, `awg://`, supported `vpn://` payloads | **AmneziaWG** | Numeric obfuscation options, signature/timing fields and header ranges supported by the parser. |
-| `ssh://` | **SSH** | Subscription link parsing with password or private-key options. |
+| `ssh://` | **SSH** | Manual and subscription link parsing with password or private-key options. |
 | `anytls://` | **AnyTLS** | TLS, credentials and supported session settings. |
 | `socks://`, `socks5://` | **SOCKS** | Upstream proxy profiles. |
 | `http-proxy://`, `https-proxy://` | **HTTP / HTTPS proxy** | Upstream proxy profiles; the explicit schemes avoid confusion with subscription URLs. |
@@ -126,7 +130,11 @@ The table lists the protocols handled by RyxoN's profile and subscription paths.
 
 **Subscription formats:** share-link lists and supported encoded bodies, Clash/mihomo YAML, sing-box JSON, Xray JSON, and WireGuard / AmneziaWG INI text. JSON imports translate supported fields; they do not reproduce every feature of another core.
 
-> **Manual-import coverage:** SSR, SSH and Hysteria v1 are supported by the subscription link parser. They do not yet have equivalent manual-profile support. In particular, the manual importer currently treats `hysteria://` as a Hysteria2 profile, so use a subscription source for v1.
+> **Manual-import coverage:** The manual editor and typed share-link importer cover the protocols listed above, including SSR, SSH and Hysteria v1. `hysteria://` remains distinct from `hysteria2://`/`hy2://`; v1 authentication, bandwidth, hopping and obfuscation fields are kept in the supported import/export path. Structured JSON/YAML imports still translate only fields that have a Mihomo equivalent.
+
+For the Persian evidence matrix, verified boundaries and intentionally untested claims, see [docs/protocol-support-fa.md](docs/protocol-support-fa.md).
+
+A MASQUE profile does not register a WARP account automatically. Aether, MTProto and standalone TLS ClientHello fragmentation are not completed features of this release. AmneziaWG parameter support also does not mean RyxoN uses WG Tunnel's entire tunnel backend.
 
 ---
 
@@ -134,13 +142,13 @@ The table lists the protocols handled by RyxoN's profile and subscription paths.
 
 <div align="center">
 
-### Release build — `v1.2.2`
+### Release build — `v1.2.3`
 
 [![Download](https://img.shields.io/badge/Download-Releases-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://github.com/itzsepanta/RyxoN/releases)
 
 </div>
 
-The files attached to a GitHub release are the authoritative download list. The current 1.2.2 build set contains the following packages; a local build may be prepared before it appears on GitHub.
+The files attached to a GitHub release are the authoritative download list. The current 1.2.3 build set contains the following packages; a local build may be prepared before it appears on GitHub.
 
 ### Windows 10 / 11
 
@@ -152,20 +160,29 @@ The files attached to a GitHub release are the authoritative download list. The 
 
 | Asset | Architecture | Use it when |
 |:--|:--|:--|
-| `RyxoN-Desktop-1.2.2-linux-amd64.deb` | Intel / AMD x86-64 | You use a Debian-based distribution with compatible runtime libraries. |
-| `RyxoN-Desktop-1.2.2-linux-arm64.deb` | 64-bit ARM | You need the ARM64 Debian package. |
-| `RyxoN-Desktop-1.2.2-linux-amd64.rpm` | Intel / AMD x86-64 | You use an RPM-based distribution with compatible runtime libraries. |
-| `RyxoN-Desktop-1.2.2-linux-arm64.rpm` | 64-bit ARM | You need the ARM64 RPM package. |
-| `RyxoN-Desktop-1.2.2-linux-amd64.zip` | Intel / AMD x86-64 | You prefer to extract and run the application yourself. |
-| `RyxoN-Desktop-1.2.2-linux-arm64.zip` | 64-bit ARM | You need the extracted ARM64 binary. |
+| `RyxoN-Desktop-1.2.3-linux-amd64.deb` | Intel / AMD x86-64 | You use a Debian-based distribution with compatible runtime libraries. |
+| `RyxoN-Desktop-1.2.3-linux-arm64.deb` | 64-bit ARM | You need the ARM64 Debian package. |
+| `RyxoN-Desktop-1.2.3-linux-amd64.rpm` | Intel / AMD x86-64 | You use an RPM-based distribution with compatible runtime libraries. |
+| `RyxoN-Desktop-1.2.3-linux-arm64.rpm` | 64-bit ARM | You need the ARM64 RPM package. |
+| `RyxoN-Desktop-1.2.3-linux-amd64.zip` | Intel / AMD x86-64 | You prefer to extract and run the application yourself. |
+| `RyxoN-Desktop-1.2.3-linux-arm64.zip` | 64-bit ARM | You need the extracted ARM64 binary. |
 
 `amd64` is the architecture name for both Intel and AMD x86-64 CPUs. On Linux, `uname -m` reports `x86_64` for AMD64 or `aarch64` for ARM64.
 
-**Packaging note:** older releases included AppImage and `-webkit41` variants. Neither is part of this 1.2.2 build set. The current native Linux builds target **GTK 3 and WebKitGTK 4.0**; a newer distribution providing only WebKitGTK 4.1 needs a compatible build. A ZIP still needs the system runtime libraries.
+**Packaging note:** older releases included AppImage and `-webkit41` variants. Neither is part of this 1.2.3 build set. The current native Linux builds target **GTK 3 and WebKitGTK 4.1**; a distribution providing only WebKitGTK 4.0 needs a compatible build. A ZIP still needs the system runtime libraries.
 
 ---
 
 ## Installation
+
+### System requirements
+
+| | |
+|:--|:--|
+| **Windows** | Windows 10 or 11, AMD64, with Microsoft Edge WebView2 Runtime. Install the runtime if the app reports it missing. |
+| **Linux** | AMD64 or ARM64, with GTK 3 and a WebKitGTK runtime matching the downloaded build. |
+| **Connection** | A working subscription or server configuration. |
+| **Privileges** | Ordinary proxy use does not require TUN privileges. TUN needs elevation to create the adapter and configure routing. Package installation may also require administrator/root access. |
 
 ### Windows
 
@@ -180,7 +197,7 @@ If Windows shows a SmartScreen warning, verify where the file came from and comp
 For Intel / AMD 64-bit machines:
 
 ```bash
-sudo apt install ./RyxoN-Desktop-1.2.2-linux-amd64.deb
+sudo apt install ./RyxoN-Desktop-1.2.3-linux-amd64.deb
 ```
 
 Use `linux-arm64.deb` for ARM64. Launch the app from your application menu after installation.
@@ -190,7 +207,7 @@ Use `linux-arm64.deb` for ARM64. Launch the app from your application menu after
 On a system using DNF:
 
 ```bash
-sudo dnf install ./RyxoN-Desktop-1.2.2-linux-amd64.rpm
+sudo dnf install ./RyxoN-Desktop-1.2.3-linux-amd64.rpm
 ```
 
 Use the ARM64 package on ARM64 systems. Other RPM package managers have their own installation commands.
@@ -388,11 +405,51 @@ The backend did not establish its control channel with the engine. Restart RyxoN
 
 ---
 
+## FAQ
+
+**Does RyxoN provide a VPN account or subscription?**
+
+You can use your own subscriptions and configurations without a RyxoN account. Available catalogue entries, if supplied by a build, are separate from your provider's service; installing the client does not create an account with that provider.
+
+**Why is the exit country different from the flag in the server name?**
+
+The flag is a label. The exit check reports the country returned by an external service through your connection. Multi-hop routing and provider naming can make the two differ.
+
+**Why does it say Unknown or show no network owner?**
+
+The lookup service may be blocked, unavailable or rate-limited, or the node may have no usable country label. Test whether traffic passes separately from the location lookup.
+
+**Why does TUN ask for Administrator or a password?**
+
+Creating a network adapter and installing routes require elevated permissions. Ordinary proxy use does not require those TUN permissions.
+
+**Why does one application still connect directly?**
+
+It may ignore the system proxy, lack an explicit proxy setting in proxy-only mode, or match a split-routing rule. Check the chosen mode and that application's settings.
+
+**Can I import WireGuard and AmneziaWG files?**
+
+Yes, supported `.conf` text and share formats are parsed. Keep the original configuration: support for imported fields is not a promise to reproduce every feature of another VPN application's backend. Interface DNS is not currently a separate per-profile resolver setting in RyxoN.
+
+**Is every setting from a sing-box or Xray document preserved?**
+
+No. RyxoN translates supported proxy fields into the format used by mihomo. Arbitrary routing rules, scripts and core-specific features may not carry over.
+
+**Does it work on macOS?**
+
+No macOS package is included in the current public build set. Windows and Linux are the distribution targets documented here.
+
+**Is the application open source?**
+
+The application source is not published in this repository. Third-party components retain their own licenses and notices.
+
+---
+
 <div align="center">
 
 ### Using RyxoN? A star helps others find it.
 
-**Powered by [RyxoStudio](https://ryxo.ir)**
+**Made by [RyxoStudio](https://ryxo.ir)**
 
 <sub>© 2026 RyxoN · All rights reserved. Third-party components remain under their respective licenses.</sub>
 
