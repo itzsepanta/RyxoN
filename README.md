@@ -131,8 +131,6 @@ The table lists the protocols handled by RyxoN's profile and subscription paths.
 
 > **Manual-import coverage:** The manual editor and typed share-link importer cover the protocols listed above, including SSR, SSH and Hysteria v1. `hysteria://` remains distinct from `hysteria2://`/`hy2://`; v1 authentication, bandwidth, hopping and obfuscation fields are kept in the supported import/export path. Structured JSON/YAML imports still translate only fields that have a Mihomo equivalent.
 
-For the Persian evidence matrix, verified boundaries and intentionally untested claims, see [docs/protocol-support-fa.md](docs/protocol-support-fa.md).
-
 A MASQUE profile does not register a WARP account automatically. Aether, MTProto and standalone TLS ClientHello fragmentation are not completed features of this release. AmneziaWG parameter support also does not mean RyxoN uses WG Tunnel's entire tunnel backend.
 
 ---
